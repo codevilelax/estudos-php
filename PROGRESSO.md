@@ -1,49 +1,5 @@
 # Progresso dos estudos de PHP
 
-> **⚠️ Para o Claude no computador `vilela` (loja do Valorant, parte do login):** em 06/11/2026
-> começamos o projeto `projetos/loja-valorant`: um robô que confere a loja diária do Valorant
-> na conta dele e avisa no celular (ntfy) quando vier uma skin da lista de desejos, mesmo com
-> o PC desligado. O login só pode ser feito **no `vilela`, nunca no `computador 2`**.
-> Ele já sabe que a loja não está na API oficial da Riot, que a rota não oficial traz risco
-> para a conta, e decidiu seguir. O login é feito no navegador: não há senha para o robô usar.
-> 1. **Regra:** o cookie `ssid` e o endereço depois do login (traz token) são como chaves da
->    conta. Nunca peça o valor, nem em chat ou print, e nunca deixe no código ou no git.
-> 2. Passo em aberto: ele entra no navegador do `vilela` por este link e vê, em F12 →
->    Application → Cookies → `https://auth.riotgames.com`, se existe a linha `ssid`:
->    `https://auth.riotgames.com/authorize?redirect_uri=https%3A%2F%2Fplayvalorant.com%2Fopt_in&client_id=play-valorant-web-prod&response_type=token%20id_token&nonce=1&scope=account%20openid`
->    No `computador 2`, esse link terminou em erro 404 e não chegamos a saber em qual domínio.
->    Se o endereço começar com `playvalorant.com`, o login funcionou mesmo com o 404. Se
->    começar com `auth.riotgames.com`, procure o link atual.
-> 3. **Neste projeto, ele comanda e o Claude escreve todo o código** (a regra de não entregar a
->    solução não vale aqui). O `robo.php` já está pronto e passou no `php robo.php --teste`,
->    mas a parte que usa a conta **nunca rodou**: a rota veio de documentação da comunidade e
->    pode estar velha. Teste no `vilela` com `RIOT_SSID` em variável de ambiente, sem mostrar o
->    valor, e corrija o que falhar. Use `php robo.php --mostrar` para ver o resultado: sem essa
->    opção o robô só escreve "Loja lida." de propósito. Veja também por quanto tempo a sessão dura.
-> 4. **Privacidade (ele pediu o máximo possível):** são dois repositórios, e nenhum dado da conta
->    pode ir para um lugar público.
->    - **Privado, `codevilelax/loja-valorant`** (é o nome que está no `app/index.html`): `robo.php`,
->      `desejos.txt`, `config.json`, `dados/loja.json` e o GitHub Actions, com a sessão e o tópico
->      do ntfy em secrets. **Em 06/11 esse repositório existe, vazio e PÚBLICO: precisa virar
->      privado (Settings → Danger Zone → Change visibility) antes de receber qualquer arquivo.**
->    - **Público, com nome neutro (`minha-loja`, ainda não existe), com o Pages ligado:** só o
->      conteúdo de `app/`, sem dados.
->    - O app só lê os dados pela API do GitHub, com uma chave só para o repositório privado
->      (Contents read/write) e colada no app instalado no celular (no iPhone, o app instalado
->      guarda dados separados do Safari). Sem a chave, mostra só a tela bloqueada ou o exemplo.
->    - O aviso do ntfy é genérico de propósito ("Veio skin da sua lista. Abra o app."), porque o
->      ntfy é público. Use um tópico longo e aleatório.
->    - **Neste repositório de estudos:** `dados/` da loja está no `.gitignore`. Não faça commit
->      aqui da lista real de skins, do Riot ID ou do saldo; eles vão só para o repositório privado.
->      `estudos-php` é público: quando o privado estiver pronto, mova o robô para lá e tire
->      `projetos/loja-valorant` daqui, com confirmação antes de apagar.
-> 5. O front está pronto em `app/`: saldo de VP, Riot ID, preços, loja de hoje, botão para ver a
->    loja de ontem, lista de desejos e ajustes. Foi testado com um GitHub de mentira. Saldo,
->    preços e Riot ID nunca rodaram com dados reais. Falta: testar o aviso pelo ntfy, ligar o
->    Actions (com commit do `dados/loja.json`) e testar o app no celular.
-> 6. Uma ação por mensagem. Quando o login e a leitura da loja funcionarem, apague este aviso,
->    faça commit e push.
-
 > **⚠️ Para o Claude no computador `vilela` (monitor do Detran):** em 21/10/2026, no
 > `computador 2`, fiz um monitor que avisa quando abre vaga numa quarta-feira no agendamento
 > do exame prático do Detran-SP (script do Tampermonkey + notificação no celular pelo ntfy).
@@ -87,106 +43,29 @@
 
 ## Onde parei
 
-- **Data e computador:** 12/11/2026, `computador 2`
-- **Assunto:** projeto `projetos/treino-ingles` (curso de inglês por voz com IA). Desde 11/11 ele
-  trocou os exercícios por projetos: quer "fazer coisas que realmente funcionam".
-  **Não passar mais exercício numerado solto.** O `03-banco-de-dados/ex07-filtro-de-idade.php` foi
-  criado e não foi feito: perguntar se pode apagar.
-- **Treino de inglês (o Claude escreve o código e ele comanda; não pode ter custo nenhum):**
-  - Usa a IA da Groq no plano gratuito. A chave fica em `projetos/treino-ingles/chave.txt`, que está
-    no `.gitignore`. No `vilela` o arquivo não existe: criar outra chave em `console.groq.com`.
-    Nunca pedir a chave no chat nem mostrar o conteúdo do arquivo.
-  - **Versão 2, pronta e testada em 12/11:** trilha de 24 lições em 4 níveis mais a conversa livre;
-    a professora Emma na tela (desenho em SVG que mexe a boca enquanto a voz toca); cada lição passa
-    por `ensinar` e `praticar` até ser concluída; o progresso fica guardado no navegador. Abre com
-    `iniciar.bat` (`localhost:8123`). O `README.md` do projeto explica como usar e onde mexer.
-  - **O que foi feito em 12/11:**
-    - Teste da tela nova (`public/app.js` e `public/estilo.css`, escritos em 11/11) e três correções:
-      1. `src/ia.php`: quem decide o ponto da lição agora é o servidor, e a IA só sugere. A IA às
-         vezes pulava um item, queria praticar antes de ensinar tudo e se despedia uma fala antes
-         de a lição fechar. `descreverPonto()` diz a ela o item atual e o seguinte; o passo anda no
-         máximo um por vez; se ela adiantar, o servidor pede a fala de novo, uma vez; na prática, o
-         passo conta as respostas certas (0 a 3) e a lição só conclui com 3.
-      2. `public/app.js`: "Refazer" numa lição já concluída começa do zero.
-      3. `public/estilo.css`: em tela estreita, o título da aula fica numa linha só dele.
-    - **Teste automático em `testes/`** (Git Bash, a partir da pasta do projeto):
-      `bash testes/rodar.sh mentira` (sem IA), `real` (lição 1 inteira com a IA) e `fotos`. Usa voz e
-      microfone de mentira, para o computador não falar alto. Em 12/11 passaram os 15 cenários.
-  - **Nunca testado:** a voz e o microfone de verdade. É o teste que ele vai fazer.
-  - **Os dois cliques no `iniciar.bat` não funcionaram para ele em 12/11** e a causa não foi
-    descoberta. O arquivo funciona (abri com `cmd /c start`). Perguntar o que aconteceu: se abriu
-    como texto, foi dentro do VS Code, e os dois cliques precisam ser no Explorador de Arquivos.
-  - **Melhorias que sugeri (ele ainda não escolheu):** 1. a voz: testar no Edge, que tem vozes mais
-    naturais que o Chrome, e se ficar melhor fazer o `iniciar.bat` abrir no Edge; 2. revisão das
-    lições anteriores no começo de cada lição; 3. a Emma reagir (sorrir no acerto, cara de "quase"
-    no erro). Ele perguntou se dá para falar em português: dá, a transcrição descobre o idioma e a
-    Emma responde curto e volta para o inglês. Ofereci um modo só de perguntas em português.
-  - **Pontos fracos conhecidos da IA gratuita:** na prática, às vezes repete a mesma situação, e de
-    vez em quando põe uma palavra em inglês dentro de uma fala em português.
-  - Limites da conta gratuita (medidos em 11/11): 8000 tokens por minuto por modelo, e cada fala da
-    aula gasta uns 1300; 20 transcrições por minuto. Por isso as instruções da IA são curtas e
-    existe um modelo de reserva.
-- **Loja do Valorant (parada desde 06/11):** o aviso no topo deste arquivo tem login, privacidade e
-  o que falta no robô.
-- **O que foi feito em 06/11:**
-  - **Banco:** `03-banco-de-dados/ex05-tocantins.php` concluído. Além do pedido, incluiu a idade
-    e o contador `$qnt` sem ninguém falar. Erros no caminho: `echo $pessoas` (não dá para
-    mostrar o resultado inteiro, só com `foreach`) e um `and IDADE` sobrando no `WHERE`.
-  - **Vistos, mas ainda não praticados:** `&&` e `in_array`. Não contam como aprendidos.
-  - **Loja do Valorant (código escrito pelo Claude):** `robo.php` lê a loja e o saldo, guarda hoje
-    e ontem em `dados/loja.json` e avisa pelo ntfy. `app/` tem loja do dia, preços, VP, Riot ID,
-    botão da loja de ontem, lista de desejos, ajustes e tela bloqueada sem a chave. `testes/`
-    tem o GitHub de mentira (`router.php`), o roteiro do navegador (`roteiro.js`) e o gerador do
-    exemplo (`gerar-exemplo.php`). Passou nos testes, **sem nada real**: login, leitura da
-    loja, ntfy, GitHub de verdade e celular nunca rodaram.
-  - **Teste do app:** copie `app/` para uma pasta temporária com os arquivos de `testes/`, troque
-    a URL de `API_ARQUIVOS` por `/github/`, inclua `roteiro.js` antes de `</body>`, desligue o
-    service worker na cópia e rode `php -S` com `router.php` + Chrome `--headless=new --dump-dom`.
-    O `roteiro.js` precisa de ajuste depois do novo visual.
-  - **Banco agora:** 501 pessoas (as 500 + Carla, 29 anos). O próximo `id` vai ser **506**.
-- **Próximo passo:** ele testar o treino de inglês com a voz e o microfone de verdade e dizer o que
-  achou. Depois, escolher a próxima melhoria (lista acima).
-- **Próximos passos da loja do Valorant (na ordem combinada):**
-  1. **Refazer o visual do app, com `exemplo.json`.** Foi aprovado ("dê seu melhor"), mas **não
-     foi salvo**: o `app/index.html` ainda é o visual antigo. A referência são 3 prints mandados no
-     chat; não foram salvos porque mostram dados da conta, então peça de novo. Usar como
-     referência de layout, com identidade própria, sem copiar marca e sem anúncios:
-     - **Geral:** fundo preto, cartões `#1c1c1e` com raio de 20px, vermelho `#ff4655`, fonte do
-       sistema (apagar `app/fontes` e tirar do `sw.js`). Barra de baixo flutuante em pílula, com
-       ícone e texto: Loja, Coleção e Ajustes. Battle Pass e Perfil ficam para depois.
-     - **Loja:** título grande e Riot ID. Painel com VP, Kingdom Credits e Radianite
-       (`media.valorant-api.com/currencies/<id>/displayicon.png`), relógio ao vivo "Troca em
-       hh:mm:ss" e "Total" da loja. Abas Diária, Acessórios e Pacotes. Na Diária, cartões grandes:
-       imagem centralizada, fundo na cor da raridade (`contentTierUuid` da skin +
-       `highlightColor` de `/v1/contenttiers`), ícone da raridade, nome, preço e coração. O botão
-       da loja de ontem continua embaixo, fechado no início.
-     - **Coleção (só para ver):** dois resumos (valor em VP das skins; lista de desejos, que abre a
-       tela com busca), Loadout em fila horizontal, Equipado (cartão e título) e grade com Skins,
-       Buddies, Sprays, Cartões, Títulos, Flex e Agentes, cada um abrindo sua lista com "voltar".
-     - **Ajustes:** Conta, Avisos no celular e Acesso. Sem chave, nada da conta aparece.
-     - **`sw.js`:** a lista de skins tem 3,6 MB, então abrir a cópia guardada e atualizar por trás.
-       Nunca guardar respostas do GitHub.
-     - **Fora, combinado:** editar loadout pelo app (exigiria a sessão da Riot no celular), várias
-       contas e anúncios.
-  2. **Testar login e leitura da loja** no `vilela` (aviso do topo). É o maior risco: sem isso,
-     nada tem dados reais.
-  3. **Se funcionar, ligar os dados novos no robô**, gravando no formato do `app/exemplo.json`:
-     `kc` e `radianita` (carteira, ids `85ca954a-41f2-ce94-9b45-8ca3dd39a00d` e
-     `e59aa87c-4cbf-517a-5983-6e81511be9b7`), `AccessoryStore` e `FeaturedBundle` (mesma resposta
-     da loja), coleção e loadout (`valapidocs.techchrism.me`: `owned-items`, `player-loadout`).
-     Por último, Battle Pass (`contracts`) e perfil (`player-mmr`, `account-xp`).
-  - **`cadastro-pessoas`, para quando quiser voltar:** alterar pela página (id + idade nova) e
-    consertar a linha 9 do `index.php`, que lê `$_GET["uf"]` sem conferir com `isset`.
-
-- **No computador `vilela`:** antes do primeiro exercício de banco, conferir se `php -m`
-  mostra `pdo_sqlite` (ver `CLAUDE.md`). Se ele quiser a tela de consulta, instalar as
-  extensões SQLite Viewer e SQLite (alexcvzz) no VS Code de lá. O `readline` do projeto
-  precisa funcionar no PHP de lá (`php -r "var_dump(function_exists('readline'));"`).
-- **Pendências da loja:** mudar `loja-valorant` para privado; criar o público `minha-loja`;
-  confirmar se pode criar um tópico novo no ntfy; passar a lista real de skins.
+- **Data e computador:** 27/11/2026, `computador 2`
+- **Assunto:** projeto **Fluxa** (BPM em Laravel + Vue, em `estudos/fluxa`, repositório próprio e privado).
+  As 8 fases da especificação estão prontas. A situação e as decisões ficam em `fluxa/docs/decisoes.md`.
+- **O que foi feito em 27/11:**
+  - Fluxa: anotação de texto e grupo no editor de fluxos. São só visuais e não mudam o processo.
+    Testes: backend 582 e frontend 151, todos verdes. Também conferido no Chrome.
+  - Projetos encerrados (não continuar nem cobrar): Speak Up, Treino de inglês e Loja do Valorant.
+    As pastas `projetos/treino-ingles` e `projetos/loja-valorant` saíram deste repositório e ficam
+    só no `computador 2` (estão no `.gitignore`). O repositório `loja-valorant` foi apagado e o
+    `speak-up` foi arquivado no GitHub.
+  - Os repositórios `maratona-gta6`, `cubo-magico` e `aula23-literatura` ficaram privados. Os sites
+    deles no GitHub Pages saem do ar.
+- **Próximo passo:** no Fluxa, os avisos dentro do sistema (o sino), começando com plan mode. Depois
+  vêm, nesta ordem: acompanhamento pelo protocolo; telas de auditoria e de envios dos portais;
+  feriados no prazo; regra de não aprovar o próprio pedido.
+- **Exercício pendente:** `03-banco-de-dados/ex07-filtro-de-idade.php` foi criado e não foi feito.
+  Perguntar se pode apagar.
+- **`cadastro-pessoas`, para quando quiser voltar:** alterar pela página (id + idade nova) e consertar
+  a linha 9 do `index.php`, que lê `$_GET["uf"]` sem conferir com `isset`.
+- **No computador `vilela`:** antes do primeiro exercício de banco, conferir se `php -m` mostra
+  `pdo_sqlite` (ver `CLAUDE.md`).
 - **Dúvidas pendentes:** nenhuma.
-- **Perfil do GitHub:** em 22/10 ele escolheu "desenvolvedor" como objetivo (antes estava
-  "Engenharia de Dados"). Perfil ajustado, agora igual ao portfólio.
+- **Perfil do GitHub:** em 22/10 ele escolheu "desenvolvedor" como objetivo.
 - **Como ensinar (pedido dele):** desde 22/10 ele quer **ritmo mais rápido e desafios mais
   difíceis**, sem etapas, usando o banco. Mas a explicação de assunto novo continua **um pedaço
   por mensagem**, curta e concreta. Quando não entende, pede "como se fosse para uma criança"
@@ -220,8 +99,10 @@
   No outro computador (`vilela`), na primeira vez depois de 21/10, usar `git fetch` e
   `git reset --hard origin/main` (se não houver alterações locais) em vez de `git pull`.
 
+
 ## Histórico
 
+- 27/11/2026 (`computador 2`): Fluxa, anotação e grupo no editor; projetos Speak Up, Treino de inglês e Loja do Valorant encerrados.
 - 12/11/2026 (`computador 2`): treino de inglês, versão 2 concluída e testada (trilha de lições, professora Emma na tela, teste automático).
 - 11/11/2026 (`computador 2`): começo do projeto `treino-ingles`: versão 1 pronta (conversa por voz com correção) e versão 2 começada.
 - 09/11/2026 (`computador 2`): ex06 de banco concluído (caça ao bug no navegador, Raio-X do estado).
